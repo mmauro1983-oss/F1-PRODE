@@ -1,0 +1,186 @@
+const pilotos = [
+
+"Verstappen - Red Bull",
+"Hadjar - Red Bull",
+
+"Leclerc - Ferrari",
+"Hamilton - Ferrari",
+
+"Russell - Mercedes",
+"Antonelli - Mercedes",
+
+"Norris - McLaren",
+"Piastri - McLaren",
+
+"Alonso - Aston Martin",
+"Stroll - Aston Martin",
+
+"Gasly - Alpine",
+"Colapinto - Alpine",
+
+"Sainz - Williams",
+"Albon - Williams",
+
+"Lawson - Racing Bulls",
+"Lindblad - Racing Bulls",
+
+"Ocon - Haas",
+"Bearman - Haas",
+
+"Hulkenberg - Audi",
+"Bortoleto - Audi",
+
+"Perez - Cadillac",
+"Bottas - Cadillac"
+
+]
+
+const carreras = [
+"Bahrain",
+"Saudi Arabia",
+"Australia",
+"Japan",
+"China",
+"Miami",
+"Imola",
+"Monaco",
+"Canada",
+"Spain",
+"Austria",
+"Silverstone",
+"Hungary",
+"Belgium",
+"Zandvoort",
+"Monza",
+"Singapore",
+"Austin",
+"Mexico",
+"Brazil",
+"Las Vegas",
+"Qatar",
+"Abu Dhabi"
+]
+
+const selectCarrera = document.getElementById("carrera")
+
+carreras.forEach(c=>{
+let op=document.createElement("option")
+op.value=c
+op.text=c
+selectCarrera.appendChild(op)
+})
+
+const tabla=document.getElementById("tabla")
+
+for(let i=1;i<=10;i++){
+
+let fila=document.createElement("tr")
+
+let pos=document.createElement("td")
+pos.innerText=i
+
+let select=document.createElement("select")
+
+pilotos.forEach(p=>{
+let op=document.createElement("option")
+op.value=p
+op.text=p
+select.appendChild(op)
+})
+
+let celda=document.createElement("td")
+celda.appendChild(select)
+
+fila.appendChild(pos)
+fila.appendChild(celda)
+
+tabla.appendChild(fila)
+
+}
+
+function guardar(){
+
+let nombre=document.getElementById("nombre").value
+let carrera=selectCarrera.value
+
+let selects=document.querySelectorAll("select")
+
+let pred=[]
+
+selects.forEach((s,i)=>{
+if(i>0) pred.push(s.value)
+})
+
+let datos=JSON.parse(localStorage.getItem("prodeF1")||"[]")
+
+datos.push({nombre,carrera,pred})
+
+localStorage.setItem("prodeF1",JSON.stringify(datos))
+
+alert("Predicción guardada")
+
+}
+
+function cargarResultado(){
+
+let selects=document.querySelectorAll("select")
+
+let resultado=[]
+
+selects.forEach((s,i)=>{
+if(i>0) resultado.push(s.value)
+})
+
+localStorage.setItem("resultado",JSON.stringify(resultado))
+
+calcular()
+
+}
+
+function calcular(){
+
+let resultado=JSON.parse(localStorage.getItem("resultado")||"[]")
+
+let datos=JSON.parse(localStorage.getItem("prodeF1")||"[]")
+
+let tabla={}
+
+datos.forEach(j=>{
+
+let puntos=0
+
+j.pred.forEach((p,i)=>{
+if(p==resultado[i]) puntos++
+})
+
+if(!tabla[j.nombre]) tabla[j.nombre]=0
+
+tabla[j.nombre]+=puntos
+
+})
+
+mostrarRanking(tabla)
+
+}
+
+function mostrarRanking(tabla){
+
+let ranking=document.getElementById("ranking")
+
+ranking.innerHTML=""
+
+let lista=Object.entries(tabla)
+
+lista.sort((a,b)=>b[1]-a[1])
+
+lista.forEach(j=>{
+
+let p=document.createElement("p")
+
+p.innerText=j[0]+" — "+j[1]+" puntos"
+
+ranking.appendChild(p)
+
+})
+
+}

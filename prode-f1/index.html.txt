@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Prode F1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Prode F1</h1>
+
+<h2>Seleccionar carrera</h2>
+
+<select id="carrera"></select>
+
+<br><br>
+
+<input id="nombre" placeholder="Nombre del jugador">
+
+<h2>Top 10</h2>
+
+<table id="tabla"></table>
+
+<button onclick="guardar()">Guardar predicción</button>
+
+<h2>Resultado real</h2>
+
+<button onclick="cargarResultado()">Cargar resultado</button>
+
+<h2>Ranking del campeonato</h2>
+
+<div id="ranking"></div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
